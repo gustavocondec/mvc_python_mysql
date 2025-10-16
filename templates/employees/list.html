@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Listado de Empleados{% endblock %}
+
+{% block content %}
+<div class="level">
+    <div class="level-left">
+        <div class="level-item">
+            <a class="button is-primary" href="{{ url_for('employees.new_employee') }}">Nuevo empleado</a>
+        </div>
+    </div>
+</div>
+
+<table class="table is-striped is-fullwidth">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Email</th>
+        <th>Contratación</th>
+        <th>Salario</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for employee in employees %}
+        <tr>
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.first_name }}</td>
+            <td>{{ employee.last_name }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.hire_date.strftime('%Y-%m-%d') }}</td>
+            <td>${{ '%.2f'|format(employee.salary) }}</td>
+            <td>
+                <div class="buttons">
+                    <a class="button is-small" href="{{ url_for('employees.edit_employee', employee_id=employee.id) }}">Editar</a>
+                    <form method="post" action="{{ url_for('employees.delete_employee', employee_id=employee.id) }}" style="display:inline;">
+                        <button class="button is-small is-danger" type="submit"
+                                onclick="return confirm('¿Seguro que deseas eliminar este empleado?');">
+                            Eliminar
+                        </button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="7" class="has-text-centered">No hay empleados registrados todavía.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
